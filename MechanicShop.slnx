@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/scr/">
+    <Project Path="scr/MechanicShop.Api/MechanicShop.Api.csproj" />
+    <Project Path="scr/MechanicShop.Client/MechanicShop.Client.csproj" />
+    <Project Path="scr/MechanicShop.Contracts/MechanicShop.Contracts.csproj" />
+    <Project Path="scr/MechanicShop.Domain/MechanicShop.Domain.csproj" />
+    <Project Path="scr/MechanicShop.Infrastructure/MechanicShop.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/scr/MechanicShop.Application/">
+    <Project Path="scr/MechanicShop.Application/MechanicShop.Application.csproj" />
+  </Folder>
+</Solution>
