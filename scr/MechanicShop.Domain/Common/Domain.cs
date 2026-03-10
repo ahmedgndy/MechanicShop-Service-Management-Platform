@@ -2,4 +2,4 @@ using MediatR;
 
 namespace MechanicShop.Domain.Common;
 
-public abstract class DomainEVent : INotification;
+public abstract class DomainEvent : INotification;
