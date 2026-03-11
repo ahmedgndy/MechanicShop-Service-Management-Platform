@@ -1,4 +1,4 @@
-namespace MechanicShop.Application.Common;
+namespace MechanicShop.Application.Common.Errors;
 
 using MechanicShop.Domain.Common.Results;
 
