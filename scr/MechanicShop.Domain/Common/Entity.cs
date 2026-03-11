@@ -3,7 +3,7 @@ namespace MechanicShop.Domain.Common;
 public abstract class Entity
 {
     public Guid Id { get; }
-    private readonly List<DomainEVent> _domainEvents = [];
+    private readonly List<DomainEvent> _domainEvents = [];
 
     protected Entity()
     { }
@@ -12,18 +12,18 @@ public abstract class Entity
         Id = id == Guid.Empty ? Guid.NewGuid() : id;
     }
 
-    public void AddDomainEvent(DomainEVent domainEvent)
+    public void AddDomainEvent(DomainEvent domainEvent)
     {
         _domainEvents.Add(domainEvent);
     }
 
-    public void RemoveDomainEvent(DomainEVent domainEvent)
+    public void RemoveDomainEvent(DomainEvent domainEvent)
     {
         _domainEvents.Remove(domainEvent);
     }
 
-    public void ClearDomainEvents(DomainEVent domainEvent)
+    public void ClearDomainEvents(DomainEvent domainEvent)
     {
-        _domainEvents.Clear() ;
+        _domainEvents.Clear();
     }
 }
