@@ -8,4 +8,4 @@ public class PaginatedList<T>
     public int TotalCount { get; init; }
 
     public IReadOnlyCollection<T>? Items { get; init; }
-}ي
+}
