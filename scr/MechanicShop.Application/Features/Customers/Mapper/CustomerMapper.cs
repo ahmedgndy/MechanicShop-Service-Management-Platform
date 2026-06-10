@@ -1,8 +1,8 @@
-using MechanicShop.Application.Features.Customers.Commands.Dtos;
+using MechanicShop.Application.Features.Customers.Dtos;
 using MechanicShop.Domain.Customers;
 using MechanicShop.Domain.Customers.Vehicles;
 
-namespace MechanicShop.Application.Features.Customers.Commands.Mapper;
+namespace MechanicShop.Application.Features.Customers.Mapper;
 
 
 

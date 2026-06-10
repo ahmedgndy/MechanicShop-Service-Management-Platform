@@ -2,8 +2,8 @@
 
 using System.Security.Principal;
 using MechanicShop.Application.Features.Customers.Commands.CreateCustomer;
-using MechanicShop.Application.Features.Customers.Commands.Dtos;
-using MechanicShop.Application.Features.Customers.Commands.Mapper;
+using MechanicShop.Application.Features.Customers.Dtos;
+using MechanicShop.Application.Features.Customers.Mapper;
 using MechanicShop.Domain.Common.Results;
 using MechanicShop.Domain.Customers;
 using MechanicShop.Domain.Customers.Vehicles;

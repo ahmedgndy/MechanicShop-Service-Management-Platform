@@ -1,4 +1,6 @@
-namespace MechanicShop.Application.Features.Customers.Commands.Dtos;
+using MechanicShop.Application.Features.Customers.Dtos;
+
+namespace MechanicShop.Application.Features.Customers.Dtos;
 
 public class CustomerDto
 {
