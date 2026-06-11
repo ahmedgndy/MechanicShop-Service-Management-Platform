@@ -1,6 +1,7 @@
 namespace MechanicShop.Application.Common.Errors;
 
 using MechanicShop.Domain.Common.Results;
+
 public static class ApplicationErrors
 {
     public static Error WorkOrderOutsideOperatingHour(DateTimeOffset startAtUtc, DateTimeOffset endAtUtc) =>
