@@ -1,8 +1,8 @@
 using MechanicShop.Application.Common.Errors;
-using MechanicShop.Application.Features.WorkOrders.Commands.UpdateWorkOrderState;
 using MechanicShop.Domain.Common.Results;
 using MechanicShop.Domain.WorkOrders;
 using MechanicShop.Domain.WorkOrders.Enums;
+using MechanicShop.Domain.WorkOrders.Events;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Hybrid;

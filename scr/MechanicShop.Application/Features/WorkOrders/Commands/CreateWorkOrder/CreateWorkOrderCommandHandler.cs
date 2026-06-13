@@ -2,10 +2,10 @@
 
 using MechanicShop.Application.Common.Errors;
 using MechanicShop.Application.Common.Interfaces;
-using MechanicShop.Application.Features.WorkOrders.Commands.UpdateWorkOrderState;
 using MechanicShop.Application.Features.WorkOrders.Dtos;
 using MechanicShop.Application.Features.WorkOrders.Mappers;
 using MechanicShop.Domain.Common.Results;
+using MechanicShop.Domain.WorkOrders.Events;
 using MediatR;
 
 using Microsoft.EntityFrameworkCore;

@@ -1,6 +1,5 @@
 using MechanicShop.Application.Common.Errors;
 using MechanicShop.Application.Features.WorkOrders.Commands.UpdateOrderState;
-using MechanicShop.Domain.Common;
 using MechanicShop.Domain.Common.Results;
 using MechanicShop.Domain.WorkOrders;
 using MechanicShop.Domain.WorkOrders.Enums;
@@ -64,6 +63,3 @@ public class UpdateWorkOrderStateCommandHandler(
     }
 }
 
-internal class WorkOrderCollectionModified : DomainEvent
-{
-}
