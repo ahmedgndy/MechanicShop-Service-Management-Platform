@@ -40,7 +40,10 @@ public class DeleteWorkOrderCommandHandler(
             return WorkOrderErrors.Readonly;
         }
 
+
         _context.WorkOrders.Remove(workOrder);
+
+        //add domain event here if needed
 
         await _cache.RemoveByTagAsync("work-order", ct);
         return Result.Deleted;
