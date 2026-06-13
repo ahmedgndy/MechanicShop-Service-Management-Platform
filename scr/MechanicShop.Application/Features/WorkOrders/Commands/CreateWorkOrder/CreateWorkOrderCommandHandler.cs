@@ -137,9 +137,7 @@ public class CreateWorkOrderCommandHandler(
 
         _context.WorkOrders.Add(workOrder);
 
-        //add domain Even here 
-
-
+        workOrder.AddDomainEvent(new WorkOrderCollectionModified());
 
 
 

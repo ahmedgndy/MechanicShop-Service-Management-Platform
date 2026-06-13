@@ -91,7 +91,8 @@ public class RelocateWorkOrderCommandHandler(
 
         await _context.SaveChangesAsync(ct);
 
-        //add domain event here
+        workOrder.AddDomainEvent(new WorkOrderCollectionModified());
+
         await _cache.RemoveByTagAsync("work-order", ct);
 
         return Result.Updated;

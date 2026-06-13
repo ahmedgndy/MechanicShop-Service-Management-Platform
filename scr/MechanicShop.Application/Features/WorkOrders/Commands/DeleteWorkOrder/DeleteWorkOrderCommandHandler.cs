@@ -43,7 +43,7 @@ public class DeleteWorkOrderCommandHandler(
 
         _context.WorkOrders.Remove(workOrder);
 
-        //add domain event here if needed
+        workOrder.AddDomainEvent(new WorkOrderCollectionModified());
 
         await _cache.RemoveByTagAsync("work-order", ct);
         return Result.Deleted;
