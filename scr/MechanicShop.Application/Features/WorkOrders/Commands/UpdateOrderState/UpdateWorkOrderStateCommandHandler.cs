@@ -10,6 +10,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Logging;
 
+namespace MechanicShop.Application.Features.WorkOrders.Commands.UpdateWorkOrderState;
+
 public class UpdateWorkOrderStateCommandHandler(
     ILogger<UpdateWorkOrderStateCommandHandler> logger,
     IAppDbContext context,

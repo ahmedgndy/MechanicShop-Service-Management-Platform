@@ -193,4 +193,9 @@ public sealed class WorkOrder : AuditableEntity
 
         return Result.Updated;
     }
+
+    public void UpdateTiming(DateTimeOffset startAtUtc, object newEndAt)
+    {
+        throw new NotImplementedException();
+    }
 }

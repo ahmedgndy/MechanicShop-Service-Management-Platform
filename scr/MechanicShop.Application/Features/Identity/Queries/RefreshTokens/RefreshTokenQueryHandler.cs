@@ -45,7 +45,7 @@ public class RefreshTokenQueryHandler(ILogger<RefreshTokenQueryHandler> logger, 
             return getUserResult.Errors;
         }
 
-        var refreshToken = await _context.RefreshTokens.FirstOrDefaultAsync(r => r.Token == request.RefreshToken && r.UserId == userId, ct);
+        var refreshToken = await _context.RefreshTokens.FirstOrDefaultAsync(r => r.Token == request.RefreshToken && r.UserId == userId, cancellationToken);
 
         if (refreshToken is null || refreshToken.ExpiresOnUtc < DateTime.UtcNow)
         {
@@ -54,7 +54,7 @@ public class RefreshTokenQueryHandler(ILogger<RefreshTokenQueryHandler> logger, 
             return ApplicationErrors.RefreshTokenExpired;
         }
 
-        var generateTokenResult = await _tokenProvider.GenerateJwtTokenAsync(getUserResult.Value, ct);
+        var generateTokenResult = await _tokenProvider.GenerateJwtTokenAsync(getUserResult.Value, cancellationToken);
 
         if (generateTokenResult.IsError)
         {
