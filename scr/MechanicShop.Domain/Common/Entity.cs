@@ -4,6 +4,7 @@ public abstract class Entity
 {
     public Guid Id { get; }
     private readonly List<DomainEvent> _domainEvents = [];
+    public IReadOnlyCollection<DomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
     protected Entity()
     { }
@@ -25,5 +26,10 @@ public abstract class Entity
     public void ClearDomainEvents(DomainEvent domainEvent)
     {
         _domainEvents.Clear();
+    }
+
+    public void ClearDomainEvents()
+    {
+        throw new NotImplementedException();
     }
 }
