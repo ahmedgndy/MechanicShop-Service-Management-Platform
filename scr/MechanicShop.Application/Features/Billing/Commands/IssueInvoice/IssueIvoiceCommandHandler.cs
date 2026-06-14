@@ -12,14 +12,13 @@ using Microsoft.Extensions.Logging;
 
 namespace MechanicShop.Application.Features.Billing.Commands.IssueInvoice;
 
-
 public class IssueInvoiceCommandHandler(ILogger<IssueInvoiceCommandHandler> logger, IAppDbContext context, HybridCache hybridCache, TimeProvider dateTime) : IRequestHandler<IssueInvoiceCommand, Result<InvoiceDto>>
 {
     private readonly ILogger<IssueInvoiceCommandHandler> _logger = logger;
     private readonly HybridCache _hybridCache = hybridCache;
-
     public IAppDbContext _context { get; } = context;
     public TimeProvider _datetime { get; } = dateTime;
+
 
     public async Task<Result<InvoiceDto>> Handle(IssueInvoiceCommand request, CancellationToken cancellationToken)
     {
@@ -28,6 +27,7 @@ public class IssueInvoiceCommandHandler(ILogger<IssueInvoiceCommandHandler> logg
                              .ThenInclude(v => v.Customer)
                         .Include(W => W.RepairTasks).ThenInclude(rt => rt.Parts)
                         .FirstOrDefaultAsync(w => w.Id == request.WorkOrderID, cancellationToken);
+
         if (workOrder is null)
         {
 
@@ -102,10 +102,7 @@ public class IssueInvoiceCommandHandler(ILogger<IssueInvoiceCommandHandler> logg
         _logger.LogInformation("Invoice {InvoiceId} issued for WorkOrder {WorkOrderId}.", invoice.Id, workOrder.Id);
 
         return invoice.ToDto();
-
-
     }
-
 }
 
 
