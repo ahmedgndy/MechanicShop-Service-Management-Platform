@@ -8,11 +8,12 @@ using MechanicShop.Domain.RepairTasks;
 using MechanicShop.Domain.RepairTasks.Parts;
 using MechanicShop.Domain.WorkOrders.Billing;
 using MediatR;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace MechanicShop.Infrastructure.Data;
-
-public class AppDbContext(DbContextOptions<AppDbContext> options, IMediator mediator) : DbContext, IAppDbContext
+//IdentityDbContext provides all the necessary tables and configurations for ASP.NET Core Identity, such as Users, Roles, UserClaims, etc. By inheriting from IdentityDbContext<AppUser>, we can integrate our custom AppUser class with the Identity system while still having access to all the features of Entity Framework Core for our application's data access needs.
+public class AppDbContext(DbContextOptions<AppDbContext> options, IMediator mediator) : IdentityDbContext<AppUser>(options), IAppDbContext
 {
 
     public DbSet<Customer> Customers => Set<Customer>();

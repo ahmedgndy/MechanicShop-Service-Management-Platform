@@ -1,4 +1,5 @@
 using MechanicShop.Application.Common.Extensions;
+using MechanicShop.Application.Common.Interfaces;
 using MechanicShop.Application.Features.Identity.Dtos;
 using MechanicShop.Domain.Common.Results;
 using Microsoft.AspNetCore.Authorization;
@@ -10,8 +11,6 @@ public class IdentityService(UserManager<AppUser> userManager, IUserClaimsPrinci
     private readonly IUserClaimsPrincipalFactory<AppUser> _userClaimsPrincipalFactory = userClaimsPrincipalFactory;
     private readonly IAuthorizationService _authorizationService = authorizationService;
 
-    public object UtilityService { get; private set; }
-
     public async Task<Result<AppUserDto>> AuthenticateAsync(string email, string password)
     {
         var user = await _userManager.FindByEmailAsync(email);
@@ -21,7 +20,7 @@ public class IdentityService(UserManager<AppUser> userManager, IUserClaimsPrinci
         }
         if (!user.EmailConfirmed)
         {
-            return Error.Unauthorized("Email_Not_Confirmed", "Email address has not been confirmed");
+            return Error.Conflict("Email_Not_Confirmed", $"email '{UtilityService.MaskEmail(email)}' not confirmed");
         }
 
         if (!await _userManager.CheckPasswordAsync(user, password))

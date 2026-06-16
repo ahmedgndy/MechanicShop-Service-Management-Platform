@@ -1,16 +1,17 @@
-namespace MechanicShop.Application.Common.Extensions;
-
-public static class UtilityService
+namespace MechanicShop.Application.Common.Extensions
 {
-    public static string MaskEmail(string email)
+    public static class UtilityService
     {
-        int atIndex = email.IndexOf('@');
-        if (atIndex <= 1)
+        public static string MaskEmail(string email)
         {
-            return $"****{email.AsSpan(atIndex)}";
+            int atIndex = email.IndexOf('@');
+            if (atIndex <= 1)
+            {
+                return $"****{email.AsSpan(atIndex)}";
+            }
+
+            return email[0] + "****" + email[atIndex - 1] + email[atIndex..];
         }
 
-        return email[0] + "****" + email[atIndex - 1] + email[atIndex..];
     }
-
 }
