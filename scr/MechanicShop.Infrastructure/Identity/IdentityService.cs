@@ -5,6 +5,8 @@ using MechanicShop.Domain.Common.Results;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 
+namespace MechanicShop.Infrastructure.Identity;
+
 public class IdentityService(UserManager<AppUser> userManager, IUserClaimsPrincipalFactory<AppUser> userClaimsPrincipalFactory, IAuthorizationService authorizationService) : IIdentityService
 {
     private readonly UserManager<AppUser> _userManager = userManager;
