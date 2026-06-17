@@ -37,6 +37,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IMediator medi
         builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 
+    internal async Task SaveChangesAsync()
+    {
+        throw new NotImplementedException();
+    }
+
     private async Task DispatchDomainEventsAsync(CancellationToken cancellationToken)
     {
         //find all entities that have domain events
